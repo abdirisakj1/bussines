@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Digital | Modern Business Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="family">
+    
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: #333333;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- GLOBAL BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #f3cb2f;
+            color: #2e3192;
+        }
+
+        .btn-primary:hover {
+            background-color: #e0b820;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 2px solid #ffffff;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ffffff;
+            color: #2e3192;
+            transform: translateY(-2px);
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: #2e3192;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #f3cb2f;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #f3cb2f;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, #2e3192 0%, #1b1d54 100%);
+            color: #ffffff;
+            padding: 100px 0 140px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2e3192;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid #f3cb2f;
+            box-shadow: 0 10px 25px rgba(46, 49, 146, 0.1);
+        }
+
+        .service-icon {
+            font-size: 40px;
+            color: #2e3192;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #2e3192;
+        }
+
+        .service-card p {
+            color: #666666;
+            font-size: 14px;
+        }
+
+        /* --- ABOUT BRIEF SECTION --- */
+        .about-brief {
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 32px;
+            color: #2e3192;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #555555;
+            margin-bottom: 25px;
+        }
+
+        .about-image {
+            background-color: #eef0f8;
+            height: 350px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2e3192;
+            font-weight: 600;
+            border: 2px dashed #2e3192;
+        }
+
+        /* --- CTA BANNER --- */
+        .cta-banner {
+            background-color: #f3cb2f;
+            color: #2e3192;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .cta-banner h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .cta-banner p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .cta-banner .btn {
+            background-color: #2e3192;
+            color: #ffffff;
+        }
+
+        .cta-banner .btn:hover {
+            background-color: #1b1d54;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1a1c42;
+            color: #ffffff;
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .footer-logo span {
+            color: #f3cb2f;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-nav a {
+            opacity: 0.8;
+        }
+
+        .footer-nav a:hover {
+            opacity: 1;
+            color: #f3cb2f;
+        }
+
+        .copyright {
+            opacity: 0.6;
+            width: 100%;
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Can be enhanced with JS burger menu later */
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-image {
+                height: 250px;
+                order: -1;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+
+            .hero-cta .btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">APEX<span>DIGITAL</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact" class="btn btn-primary" style="padding: 8px 20px; color: #2e3192;">Get Started</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="container">
+            <h1>Empower Your Business <br>With Digital Innovation</h1>
+            <p>We deliver high-end digital strategies, premium UI/UX corporate solutions, and cutting-edge software engineering to move your enterprise forward.</p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">Our Solutions</a>
+                <a href="#about" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Tailored structural designs and technical execution for your corporate needs.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Web Development</h3>
+                    <p>Clean, high-performance, and scalable web solutions built with modern framework structures tailored to business optimization.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Branding & UI/UX</h3>
+                    <p>Crafting distinct corporate identities, minimal logos, and user-centric interfaces that match professional standards.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📈</div>
+                    <h3>Digital Strategy</h3>
+                    <p>Transforming complex operations into streamlined digital pathways to accelerate your local and global market outreach.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-brief" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2>We Build Systems for Corporate Success</h2>
+                    <p>At Apex Digital, we close the gap between complex software infrastructure and elegant visual aesthetics. We treat every corporate project with absolute precision, ensuring reliability, speed, and standard compliance.</p>
+                    <p>From custom system architectures to high-end company profiles, our focus rests entirely on delivering measurable value.</p>
+                    <a href="#services" class="btn btn-primary" style="color: #2e3192;">View Projects</a>
+                </div>
+                <div class="about-image">
+                    [ Professional Workspace Media Placeholder ]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner" id="contact">
+        <div class="container">
+            <h2>Ready to Transform Your Business Infrastructure?</h2>
+            <p>Let's create something functional, professional, and built to scale.</p>
+            <a href="mailto:info@example.com" class="btn">Reach Out Today</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">APEX<span>DIGITAL</span></div>
+            <div class="footer-nav">
+                <a href="#hero">Top</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Apex Digital Corporation. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
